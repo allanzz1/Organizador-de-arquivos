@@ -1,0 +1,25 @@
+# Arquivos Python temporários
+__pycache__/
+*.py[cod]
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Arquivos de log
+*.log
+
+# Arquivos utilizados nos testes
+organizador/*
+!organizador/.gitkeep
+
+arquivos_ajeitados/*
+!arquivos_ajeitados/.gitkeep
+
+# Arquivos do sistema
+Thumbs.db
+.DS_Store
+
+# Configurações locais
+.vscode/
+.idea/
