@@ -2,18 +2,27 @@ from pathlib import Path
 from datetime import datetime
 import shutil
 
+#Nome do log onde serão locadas as informações de modificação e a pasta onde serão locados os arquivos adequadamente.
 pasta_bunitinha = Path('arquivos_ajeitados')
 arquivo_log = Path('registro.log')
 arquivos_quantidade = 0
 extensoes_encontradas = []
 
+#percorre os arquivos, se a pasta da extensão não existir consequetemente ele a cria(lembre-se de colocar seus arquivos na pasta !organizador!.)
+#Cria um log(se não existir um) e atualiza.
 for arquivo in Path('organizador').iterdir():
     arquivos_quantidade+=1
     extensao = arquivo.suffix[1:]
-    if extensao not in extensoes_encontradas:
-        extensoes_encontradas.append(extensao)
+    
+    if not extensao:
+        subpasta = pasta_bunitinha / 'sem_extencao'
+    else:
+        if extensao not in extensoes_encontradas:
+            extensoes_encontradas.append(extensao)
+        
+        subpasta = pasta_bunitinha / extensao
 
-    subpasta = pasta_bunitinha/extensao
+#saber se existe e mover
     if not subpasta.exists():
         subpasta.mkdir(exist_ok=True, parents=True)
 
@@ -23,6 +32,7 @@ for arquivo in Path('organizador').iterdir():
         agora = datetime.now()
         log.write(agora.strftime(f'%d/%m/%Y %H:%M:%S movido o arquivo {arquivo.name} para a pasta {subpasta}\n'))
 
+#terminal
 print(f'{arquivos_quantidade} arquivos organizados com sucesso.')
 print('extensões encontradas')
 for extensao in extensoes_encontradas:
