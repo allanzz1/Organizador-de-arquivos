@@ -10,6 +10,8 @@ extensoes_encontradas = []
 
 #percorre os arquivos, se a pasta da extensão não existir consequetemente ele a cria(lembre-se de colocar seus arquivos na pasta !organizador!.)
 #Cria um log(se não existir um) e atualiza.
+#is file verifica se é arquivo ou pasta
+#.gitkeep para parar de apagar
 for arquivo in Path('organizador').iterdir():
     if arquivo.is_file() and arquivo.name != '.gitkeep':
 
