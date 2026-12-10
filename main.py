@@ -55,7 +55,7 @@ def organizar_arquivos():
 
                 shutil.move(arquivo, novo_destino)
                 arquivos_quantidade += 1
-                registrar_log(arquivo_log, arquivo, subpasta)
+                registrar_log(arquivo_log, novo_nome, subpasta)
 
 def mostrar_terminal():
     print(f'{arquivos_quantidade} arquivos organizados com sucesso.')
