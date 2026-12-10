@@ -13,7 +13,7 @@ extensoes_encontradas = []
 def registrar_log(arquivo_log, arquivo, subpasta):
     with open(arquivo_log, 'a', encoding='utf-8') as log:
         agora = datetime.now()
-        log.write(agora.strftime(f'%d/%m/%Y %H:%M:%S movido o arquivo {arquivo.name} para a pasta {subpasta}\n'))
+        log.write(agora.strftime(f'%d/%m/%Y %H:%M:%S movido o arquivo {arquivo} para a pasta {subpasta}\n'))
 
 def organizar_arquivos():
     global arquivos_quantidade
@@ -38,7 +38,7 @@ def organizar_arquivos():
             if not destino.exists():
                 shutil.move(arquivo, destino)
                 arquivos_quantidade+=1
-                registrar_log(arquivo_log, arquivo, subpasta)
+                registrar_log(arquivo_log, arquivo.name, subpasta)
         #arquivo ja existe e o seu novo sera renomeado
             else:
                 nome = arquivo.stem
